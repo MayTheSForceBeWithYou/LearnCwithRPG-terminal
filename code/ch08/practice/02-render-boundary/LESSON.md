@@ -8,11 +8,10 @@ means retraining every waiter. One-line wrappers exist so the *call sites*
 stay stable when the implementation grows.
 
 Chapter 8 wraps ncurses `refresh()` behind `render_present()` so game logic
-never names the backend. The old exercise temptation — delete the wrapper and
-call `refresh()` from `draw_world` — demonstrates boundary loss by vandalizing
-the lasting game. This drill keeps the lesson and moves the damage into a
-tiny stub you can build two ways: correct (`make`) and leaky (`make leak`,
-for reading only).
+never names the backend. This drill makes the cost of losing that boundary
+visible on a tiny stub you can build two ways: correct (`make`) and leaky
+(`make leak`, for reading only) — so you can see what a leaked backend call
+looks like without ever calling `refresh()` from real `draw_world`.
 
 ## What this lesson asks of you
 

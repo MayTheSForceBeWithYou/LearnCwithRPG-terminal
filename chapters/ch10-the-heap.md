@@ -66,6 +66,7 @@ scores[1] = 20;
 scores[2] = 30;
 
 free(scores);
+scores = NULL;   /* the address is no longer ours; make that visible */
 ```
 
 `malloc` takes a number of **bytes** and returns a pointer to that much
@@ -90,7 +91,15 @@ Three details worth getting right from the first line you write:
 
 `free` returns the memory. After that call, `scores` still holds the same
 address, but that address no longer belongs to you — using it is a
-**dangling pointer**, a pointer to memory that has been released.
+**dangling pointer**, a pointer to memory that has been released. Setting
+`scores = NULL` right after the `free` makes the release visible in the
+variable itself: an accidental later use becomes a null-pointer crash at
+the offending line instead of silent corruption, and an accidental second
+`free(scores)` becomes a defined no-op. Note what gets assigned: the
+pointer `scores`, not `*scores`, since writing through the freed address is
+exactly the bug. Nulling protects only that one variable. A copy of the
+address held anywhere else still dangles, which is why the ownership rule
+below matters more than the habit.
 
 ### Ownership as a discipline
 
@@ -251,7 +260,7 @@ The other tool worth meeting before you desperately need it. Compile with
 gdb ./gdbdemo
 ```
 
-Four commands cover most of what you'll want:
+Six commands cover most of what you'll want:
 
 - `break scores_create` — pause when that function is entered
 - `run` — start the program

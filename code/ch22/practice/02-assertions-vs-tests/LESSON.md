@@ -5,14 +5,15 @@ you different stories. The assert names the **line inside the function** that
 computed a bad value. The test names **inputs and the wrong answer** and can
 keep going so you see three failures, not one.
 
-Chapter 22's old exercise deleted the production damage floor to compare
-messages. Use `-DDEMO_BAD_FLOOR` / `make demo-assert` here instead.
+This drill compares the two messages with `-DDEMO_BAD_FLOOR` / `make
+demo-assert`, a build flag that drops the floor only in this folder's
+binary — production `combat_math.c` never loses it.
 
 ## What this lesson asks of you
 
-Read the complementary roles. Reject deleting the production floor. Then open
-`TASK.md`, add `assert(base >= 1)`, keep the lasting floor in the default
-build, and compare `make check` vs `make demo-assert`.
+Read the complementary roles. Then open `TASK.md`, add `assert(base >= 1)`,
+keep the lasting floor in the default build, and compare `make check` vs
+`make demo-assert`.
 
 ## Foundations — both, not either
 
@@ -36,15 +37,14 @@ assert(base >= 1);        /* documents the invariant at the site */
 **Step 2 —** Demo build: floor compiled out; assert (once added) fires at the
 function line; without assert, harness prints `FAIL` with inputs.
 
-**Step 3 — rejected wrong reading.** "Temporarily delete the floor in
-`combat_math.c` and run the real tests." Same lesson, wrong tree. The demo
-flag is the reading exhibit; production keeps the floor permanently.
+`make demo-assert` is the reading exhibit — the only place the floor ever
+comes off.
 
 ## Check yourself
 
 1. What does the assert show that the test does not?
 2. What does the test show that the assert does not?
-3. Why is "assertions win, delete the tests" the wrong lasting habit?
+3. Why keep both instead of picking one?
 
 ## Key takeaways
 

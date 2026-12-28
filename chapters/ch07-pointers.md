@@ -75,7 +75,7 @@ pointer confusion beginners hit:
 - In an **expression** (`*hp_ptr = 5`), `*` is the **dereference
   operator** — "go to the address this pointer holds, and access the
   value there." `*hp_ptr = 5` doesn't change `hp_ptr` itself (it still
-  points at `hp`); it changes *what `hp_ptr` points at* — `hp`.
+  points at `hp`); it changes *the value of what `hp_ptr` points at* — `hp`.
 
 ```
 Stack memory (addresses made up for illustration):

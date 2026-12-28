@@ -5,16 +5,15 @@ exceeds the hero, then stop. That is O(prefix) and correct **only if** levels
 are non-decreasing. An unknown effect name is a second boundary check — data
 may select behaviour, not invent it.
 
-Chapter 21's production loader keeps a sortedness check for that reason. An
-old exercise idea was "remove the check and put a high-level spell first."
-That is a lasting-path fork. This folder rehearses the diagnosis with
-disposable fixtures.
+Chapter 21's production loader keeps a sortedness check for that reason.
+This folder rehearses the diagnosis with disposable fixtures instead of the
+real spell table, so you can watch prefix and scan disagree without putting
+the lasting loader at risk.
 
 ## What this lesson asks of you
 
-Read why prefix≠scan on unsorted data. Reject deleting production checks.
-Then open `TASK.md` and complete the TODOs so `make check` passes against
-`fixtures/`.
+Read why prefix≠scan on unsorted data. Then open `TASK.md` and complete the
+TODOs so `make check` passes against `fixtures/`.
 
 ## Foundations — validate once, keep the hot path simple
 
@@ -37,24 +36,24 @@ keeping the production check.
 **Step 2 — unsorted fixture fails `validate_table`; print the reason; note
 prefix≠scan at hero level 2.**
 
-**Step 3 — rejected wrong reading.** "Delete the sortedness check in
-`magic.c` so I can see the bug in the real game." You will see it — and you
-will leave the lasting loader weaker. Fixtures show the same disagreement
-without gutting production. Ship content edits belong in `assets/`;
-invariant experiments belong here.
+Fixtures show the disagreement in isolation; the lasting loader's
+sortedness check is how production avoids ever hitting it. Ship content
+edits belong in `assets/`; invariant experiments belong here.
 
 ## Check yourself
 
 1. If levels are unsorted, what does a prefix `known_count` assume that is
    false?
 2. Why snprintf a reason at the boundary instead of only returning 0?
-3. Should production remove sortedness after you "understand" it?
+3. Why does keeping the sortedness check in production cost so little
+   compared to what an unsorted table would silently get wrong?
 
 ## Key takeaways
 
 - Validate-at-boundary; keep hot-path prefix counting simple.
 - Unsorted data makes prefix≠scan — menus lie.
-- Do not remove production sortedness to explore; use fixtures.
+- Fixtures rehearse the failure; the sortedness check in production
+  prevents it.
 
 ## Lookup
 

@@ -5,14 +5,14 @@ will happily compile a `%s`/int mismatch. At runtime, `vsnprintf` may treat
 the int as a pointer — segfault, garbage, or (worst) nothing obvious. With
 the attribute, gcc rejects the call at compile time.
 
-Chapter 23's old exercise deleted the attribute on production `log_linef`.
-Compare with/without **here** via `make bad` and `bad_call.c`; leave
-production alone.
+This drill compares with/without the attribute via `make bad` and
+`bad_call.c` — a side binary built two ways, so production `log_linef`
+keeps its attribute the whole time.
 
 ## What this lesson asks of you
 
-Read the contract. Reject stripping production attributes. Then open
-`TASK.md`, run the good path (`make check`), and study `make bad` outputs.
+Read the contract. Then open `TASK.md`, run the good path (`make check`),
+and study `make bad` outputs.
 
 ## Foundations — declare the contract next to the prototype
 
@@ -37,24 +37,24 @@ numbering idea as `printf`. GCC/Clang use that to type-check call sites.
 **Step 2 —** `bad_call.c` passes `int x` to `%s`. `make bad` prints both
 compiler transcripts.
 
-**Step 3 — rejected wrong reading.** "Delete the attribute on real
-`log_linef`, pass a bad call, see the runtime crash, then put it back." The
-runtime surprise is real; leaving the attribute off (or forgetting restore)
-is how format bugs return. The cheap bug is the one that fails at compile
-time — keep the attribute on shipping wrappers.
+The cheap bug is the one that fails at compile time — `make bad` shows what
+the same mismatch looks like without that safety net, so you never have to
+remove it from a real wrapper to find out.
 
 ## Check yourself
 
 1. Why doesn't plain `-Wformat` always catch mismatches on *your* wrapper
    without the attribute?
 2. What are three runtime shapes of a `%s`/int slip?
-3. Where should the lasting attribute live after this drill?
+3. Why does the attribute belong on every shipping `printf`-style wrapper,
+   not just `log_linef`?
 
 ## Key takeaways
 
 - Format attributes move mismatches to compile time.
 - `make bad` is the reading exhibit; production keeps the attribute.
-- The invisible runtime miss is why you do not "try without it" in the game.
+- The runtime miss without it is invisible until it isn't — that's the case
+  for keeping the attribute on, always.
 
 ## Lookup
 

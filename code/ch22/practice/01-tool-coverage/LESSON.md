@@ -4,18 +4,17 @@ A sanitizer or `valgrind` memcheck can only report bugs on paths that
 **execute**. "The test suite is clean" and "the program is clean" are
 different claims when the suite never calls the buggy function.
 
-Chapter 22's classic surprise: remove `memset` from `entity_create_player`,
-run `make valgrind` (tests), see zero errors — then play the game under
-memcheck and watch the bug appear. The lesson is excellent; deleting
-production initialisation to learn it is not. This drill encodes
-`test_suite_path` vs `covered_path` with an intentional uninitialised field.
+This drill encodes that surprise directly: `test_suite_path` never touches
+an intentionally uninitialised field, while `covered_path` does — so
+`make valgrind` can stay clean on one path while the other is dirty. You get
+the same "wait, the tests pass but the game crashes under memcheck" moment
+without ever touching production `entity_create_player`'s real `memset`.
 
 ## What this lesson asks of you
 
-Read the coverage distinction. Reject gutting production `memset`. Then open
-`TASK.md`, leave the intentional bug in `buggy_create` as designed, and make
-sure `make check` still passes its harness while you can explain which path
-tools can see.
+Read the coverage distinction. Then open `TASK.md`, leave the intentional
+bug in `buggy_create` as designed, and make sure `make check` still passes
+its harness while you can explain which path tools can see.
 
 ## Foundations — quiet tools vs covered bugs
 
@@ -35,14 +34,9 @@ the game weaker.
 **Step 2 —** `covered_path` constructs via `buggy_create` and reads `ready`
 (analogous to party code clamping `hp`/`mp`).
 
-**Step 3 — rejected wrong reading.** "Reintroduce the uninitialised read in
-real `entity_create_player` and remove `memset` until I see valgrind scream."
-That teaches coverage by vandalizing the lasting invariant the chapter just
-added. Practice the coverage idea **here**; keep production initialised.
-
 Optional (if `valgrind` is installed): run `./tool_coverage` under memcheck
-after you understand which path executes — still never delete production
-`memset` for practice.
+once you understand which path executes, to see the same report the real
+game would give on the equivalent bug.
 
 ## Check yourself
 

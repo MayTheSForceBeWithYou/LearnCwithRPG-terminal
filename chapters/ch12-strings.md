@@ -166,6 +166,9 @@ state, and it *always* terminates:
 ```c
 char buf[10];
 int needed = snprintf(buf, sizeof buf, "HP %d/%d  MP %d", 18, 20, 8);
+printf("buf\t= |%s|\n", buf);
+printf("needed\t= %d\n", needed);
+printf("-> TRUNCATED (needed %d, had room for %d)\n", needed, strlen(buf));
 ```
 
 ```
