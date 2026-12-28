@@ -1,22 +1,21 @@
 # 01 — Map fixtures and parser diagnostics
 
 Think of a map file as a **shipping manifest**: the game trusts width,
-height, and every tile glyph the way a warehouse trusts crate labels. Hostile
-inputs are mislabeled crates. The right lab is a shelf of deliberately bad
-manifests (`fixtures/`), not vandalizing the only good manifest the warehouse
-ships with (`assets/maps/overworld.map`).
+height, and every tile glyph the way a warehouse trusts crate labels.
+Hostile inputs are mislabeled crates. The right lab is a shelf of
+deliberately bad manifests (`fixtures/`), never the one good manifest the
+warehouse ships with (`assets/maps/overworld.map`).
 
 Chapter 11's `map_load` must fail closed on bad headers, short rows, invalid
 tiles, truncated grids, and absurd dimensions — and later accept `;` comment
 lines without burning a row. By the end of this drill you should own those
-checks as small pure helpers, name five malformed shapes from fixtures, and
-reject the wrong reading that says "just break overworld.map and restore it."
+checks as small pure helpers and name five malformed shapes from fixtures.
 
 ## What this lesson asks of you
 
-Read the fixture matrix and the worked examples. Reject corrupting production
-assets for negative cases. Then open `TASK.md` and complete `parse_header`,
-`row_ok`, and `count_data_lines` so `make check` passes.
+Read the fixture matrix and the worked examples. Then open `TASK.md` and
+complete `parse_header`, `row_ok`, and `count_data_lines` so `make check`
+passes.
 
 ## Foundations — fail closed at the boundary
 
@@ -37,8 +36,9 @@ Happy path: `ok.map`. Comment sample: `comments.map`.
 Two habits matter more than any single `sscanf` call:
 
 1. **Name the failure** — stderr that says "short row" beats a silent NULL.
-2. **Keep production assets pristine** — fixtures are disposable and
-   comparable; a half-restored overworld looks like a camera bug next week.
+2. **Practice on fixtures, ship from `assets/`** — fixtures are disposable
+   and comparable; the shipped overworld stays known-good for every other
+   chapter that loads it.
 
 ## Worked example
 
@@ -58,13 +58,9 @@ parse_header("nope\n", &w, &h);   /* → 0 */
 parse_header("40\n", &w, &h);     /* → 0 — missing height */
 ```
 
-**Step 3 — rejected wrong reading.** "Exercise 1 said corrupt
-`overworld.map` five ways and restore it — that is how you learn fear of
-input." The skill is right; the method is wrong. Easy to leave the game map
-broken. Later chapters assume a known-good overworld. Fixtures named by
-failure mode keep diagnostics comparable and the lasting tree untouched.
-If you want to drive *real* `map_load`, copy a fixture to a throwaway path —
-still never the shipped overworld.
+If you want to drive *real* `map_load` against a bad input, copy a fixture
+to a throwaway path — fixtures are built for exactly that, so there's never
+a reason to touch `assets/maps/overworld.map` itself.
 
 ## Distinctions worth keeping straight
 
@@ -77,12 +73,10 @@ still never the shipped overworld.
 
 ## Check yourself
 
-1. Why does a half-restored `overworld.map` look like a logic bug in the
-   camera or loader rather than "I forgot to undo an exercise"?
-2. After `fgets`, when do you advance the row counter — every line, or only
+1. After `fgets`, when do you advance the row counter — every line, or only
    data lines?
-3. Name five malformed-map shapes and which fixture file rehearses each.
-4. Where should a lasting `;` comment feature live — only in this drill, or
+2. Name five malformed-map shapes and which fixture file rehearses each.
+3. Where should a lasting `;` comment feature live — only in this drill, or
    also in chapter `map_load` when the Exercises ask you to ship it?
 
 ## Key takeaways
