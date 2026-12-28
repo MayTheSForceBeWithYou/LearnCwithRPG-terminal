@@ -232,8 +232,9 @@ if (n < 0 || (size_t)n >= sizeof buf) {
 
 Dialog wrapping must obey the same idea: the module's line buffers are a
 hard ceiling; any caller-requested width is clamped down to what those
-buffers can hold. Practice `02_snprintf_trunc` and `05_word_wrap` before
-you trust a longer NPC speech in the live game.
+buffers can hold. Practice `02_snprintf_trunc` and the wrap drills
+(`09_wrap`, `10_wrap_edges`) before you trust a longer NPC speech in
+the live game.
 
 
 ## Apply it
@@ -651,8 +652,11 @@ value when it matters.
 ## Exercises
 
 > **Practice drills:** `code/ch12/practice/` (`01_strlen_sizeof`–
-> `05_word_wrap`) before exercise 2. Do not paste wrap logic into the game
-> to skip the reps — the durable dialog module already owns wrapping.
+> `10_wrap_edges`, in order) before exercise 2. Drills 04–08 each
+> isolate one piece of word wrapping and 09 assembles them, so the
+> wrap loop is built, not faced whole. Do not paste wrap logic into
+> the game to skip the reps — the durable dialog module already owns
+> wrapping.
 
 1. *Reading / clamp.* Change `DIALOG_LINE_LEN` to `12` but leave
    `TEXTBOX_WIDTH` alone. Trace which clamp in `dialog_start` prevents
